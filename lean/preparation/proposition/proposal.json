@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "every directed graph",
+      "id": "graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] [Nonempty V] (A : V → V → Prop)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "minimum outdegree at least $ k $",
+      "id": "outdegree",
+      "lean_fragment": "∀ v, k ≤ (Finset.univ.filter (A v)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least $ \\frac{1}{128}k^2 $",
+      "id": "lower",
+      "lean_fragment": "∃ r : ℕ, k ^ 2 ≤ 128 * r ∧ PacksDirectedCycles A r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arc-disjoint directed cycles",
+      "id": "cycle",
+      "lean_fragment": "0 < m i ∧ Function.Injective (c i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arc-disjoint directed cycles",
+      "id": "successor",
+      "lean_fragment": "∀ j, A (c i j) (c i (finRotate (m i) j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "arc-disjoint directed cycles",
+      "id": "disjoint",
+      "lean_fragment": "∀ i j, i ≠ j →\n      Disjoint (Set.range fun a => (c i a, c i (finRotate (m i) a)))\n        (Set.range fun b => (c j b, c j (finRotate (m j) b)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-7f96be475eed6aa16c735023578fe689c751c90e",
+  "reading": {
+    "en": {
+      "contribution": "A minimum outdegree condition alone guarantees a quadratic number of cycles with no shared arcs. Regularity is unnecessary for this bound.",
+      "credit": "Noga Alon established this bound in Disjoint Directed Cycles, improving on an earlier result for regular digraphs by Alon, McDiarmid and Molloy. The cycle and arc set definitions adapt those of @LAPRAI in Open Math Agents to allow loops.",
+      "motivation": "How many cycles with disjoint arc sets can be guaranteed without a lower bound on indegree?",
+      "statement": "Let $k\\ge 0$ be an integer. Every finite nonempty digraph without parallel arcs and with minimum outdegree at least $k$ contains a family of $r$ pairwise arc-disjoint directed cycles with $128r\\ge k^2$.",
+      "title": "Alon’s lower bound for arc-disjoint cycles from minimum outdegree"
+    },
+    "zh": {
+      "contribution": "只要求最小出度，就能保证圈数达到关于最小出度的二次下界，无需假设图正则。",
+      "credit": "Noga Alon 在《Disjoint Directed Cycles》中给出这个界，改进了他与 McDiarmid、Molloy 此前对正则有向图得到的下界。圈与弧集的定义改编自 Open Math Agents 的 @LAPRAI，并按原论文约定允许自环。",
+      "motivation": "没有入度下界时，能保证选出多少个两两不共用弧的圈？",
+      "statement": "设 $k\\ge 0$ 为整数。若一个有限非空有向图无平行弧，且最小出度至少为 $k$，则其中存在一族 $r$ 个两两不共用弧的有向圈，满足 $128r\\ge k^2$。",
+      "title": "Alon 关于最小出度与弧不交有向圈数的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261227-163324-51AF-AlonArcDisjointCyclesFromMinimumOutdegree",
+  "review_scope": {
+    "boundary_cases": "At zero outdegree threshold the empty family suffices. No rounding convention is required because the comparison is multiplied by a positive integer.",
+    "correspondence": {
+      "conclusion": "Some family has size at least the square of the minimum outdegree threshold divided by one hundred and twenty-eight.",
+      "correspondence": "The family is indexed by a finite type of the required cardinality. Each member has its own length. Pairwise disjointness tests sets of ordered arcs and allows shared vertices.",
+      "definitions": "A positive-length sequence of distinct vertices follows directed arcs, including the last step back to the first vertex. Each ordered pair denotes one arc.",
+      "hypotheses": "As in Alon's paper, loops are permitted. Each loop contributes one to the outdegree and is a cycle of length one. Opposite arcs are distinct. A cycle has no repeated vertex before its return. Distinct cycles may share vertices.",
+      "reviewer": "site-review-XzdEQgM5vYVaCtEABvHXm2Nh5jiHSXMxe4Fgwm5RYMg",
+      "scope": "Only the outdegrees are bounded below. There is no restriction on indegrees. The reference allows loops.",
+      "source_statement": "Let $k\\ge 0$ be an integer. Every finite nonempty digraph without parallel arcs and with minimum outdegree at least $k$ contains a family of $r$ pairwise arc-disjoint directed cycles with $128r\\ge k^2$."
+    },
+    "dependencies": "Finite index types, cyclic successor, injective functions, ordered pairs and disjoint sets in Mathlib. PacksDirectedCycles is defined in this file.",
+    "domains": "Finite nonempty digraphs with at most one arc of each ordered type, including at most one loop per vertex.",
+    "nonvacuity": "A single vertex with one loop has minimum outdegree one and a directed cycle of length one.",
+    "preparer": "site-publication-7f96be475eed6aa16c735023578fe689c751c90e",
+    "reviewer": "site-review-XzdEQgM5vYVaCtEABvHXm2Nh5jiHSXMxe4Fgwm5RYMg",
+    "source_sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d",
+    "target_digest": "391a2e8b25ff9c55d9d5fd1dcf5cd37d3aa4df133c1a83ddc135f3e232ba33d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon"
+    ],
+    "locator": "Open Problem Garden 49573, discussion, second paragraph, final sentence citing Alon",
+    "path": "README.md",
+    "prior_credit": "Noga Alon established this bound in Disjoint Directed Cycles, improving on an earlier result for regular digraphs by Alon, McDiarmid and Molloy. The cycle and arc set definitions adapt those of @LAPRAI in Open Math Agents to allow loops.",
+    "revision": "7f96be475eed6aa16c735023578fe689c751c90e",
+    "sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d"
+  },
+  "source_digest": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d",
+  "sources": {
+    "README.md": {
+      "sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Logic.Equiv.Fin.Rotate\nimport Mathlib.Data.Fintype.Card\nimport Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.Data.Set.Lattice.Disjoint\nimport Mathlib.Data.Set.Lattice.Image\n\ndef PacksDirectedCycles {V : Type} (A : V → V → Prop) (r : ℕ) : Prop :=\n  ∃ (m : Fin r → ℕ) (c : ∀ i, Fin (m i) → V),\n    (∀ i, 0 < m i ∧ Function.Injective (c i) ∧\n      ∀ j, A (c i j) (c i (finRotate (m i) j))) ∧\n    ∀ i j, i ≠ j →\n      Disjoint (Set.range fun a => (c i a, c i (finRotate (m i) a)))\n        (Set.range fun b => (c j b, c j (finRotate (m j) b)))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] [Nonempty V] (A : V → V → Prop) [DecidableRel A] (k : ℕ),\n    (∀ v, k ≤ (Finset.univ.filter (A v)).card) →\n    ∃ r : ℕ, k ^ 2 ≤ 128 * r ∧ PacksDirectedCycles A r\n",
+    "state": "preparing",
+    "target_digest": "391a2e8b25ff9c55d9d5fd1dcf5cd37d3aa4df133c1a83ddc135f3e232ba33d6"
+  },
+  "target_id": "proposition"
+}

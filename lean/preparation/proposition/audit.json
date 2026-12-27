@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A single vertex with a loop is a permitted input instance.",
+      "clause": "graph",
+      "conclusion": "The result constructs a packing in this arbitrary directed input graph.",
+      "definitions": "Each ordered pair records at most one arc, with equality of its entries allowed.",
+      "dependencies": "The finite vertex universe and a decidable relation define the filtered neighbor cardinalities.",
+      "hypotheses": "The degree is tested on a nonempty graph and the graph need not be regular.",
+      "nonvacuity": "That single loop has outgoing degree one and yields a length-one cycle.",
+      "quantifiers": "The statement ranges over finite nonempty vertex types and every decidable adjacency relation.",
+      "scope_and_credit": "Alon's introductory paragraph explicitly allows loops and excludes parallel arcs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the bound is zero the empty cycle family suffices.",
+      "clause": "outdegree",
+      "conclusion": "This uniform lower bound determines the guaranteed number of arc-disjoint cycles.",
+      "definitions": "The outgoing filter holds all vertices joined by an arc from the current vertex.",
+      "dependencies": "One Boolean membership test per possible distinct destination implements absence of parallel arcs.",
+      "hypotheses": "There is no indegree condition and larger outdegrees are admitted.",
+      "nonvacuity": "The single loop example satisfies a positive lower bound with no other vertices.",
+      "quantifiers": "At each vertex the outdegree is constrained by the same chosen lower bound.",
+      "scope_and_credit": "Corollary 1.2 assumes only the minimum outgoing degree, and the paper counts a permitted loop once.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the inequality admits size zero, while at degree one it demands at least one cycle.",
+      "clause": "lower",
+      "conclusion": "The witness family attains at least one one-hundred-twenty-eighth of the squared degree.",
+      "definitions": "Multiplication by 128 expresses the rational lower bound as a natural inequality.",
+      "dependencies": "Natural arithmetic embeds the fractional inequality without rounding down the required count.",
+      "hypotheses": "The family may be larger than the minimum required integer count.",
+      "nonvacuity": "A graph on one vertex with a loop supplies the positive-degree elementary example.",
+      "quantifiers": "For each admissible graph and degree the target supplies a natural number and a packing of that size.",
+      "scope_and_credit": "This is precisely the explicit coefficient in Alon's Corollary 1.2 and its page six proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one injectivity is automatic and adjacency still requires an actual loop.",
+      "clause": "cycle",
+      "conclusion": "Each family member is an ordinary simple directed cycle for the loop-permitting convention.",
+      "definitions": "The vertex sequence is injective on the finite positions before it returns.",
+      "dependencies": "The length condition and finite index type exclude the empty cycle without adding asymmetry.",
+      "hypotheses": "A directed loop is a valid cycle when the selected length equals one.",
+      "nonvacuity": "The permitted one-loop graph provides a genuine nonempty witness of length one.",
+      "quantifiers": "Each cycle in the existential family independently chooses a positive finite length.",
+      "scope_and_credit": "The source paper allows loops and treats them as length-one cycles in the theorem's proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single-vertex cycle consumes exactly the only loop at its selected vertex.",
+      "clause": "successor",
+      "conclusion": "The family member describes a closed directed cycle in the original adjacency relation.",
+      "definitions": "A cyclic rotation joins consecutive vertices and sends the final position to the initial vertex.",
+      "dependencies": "The same finite rotation as in the loopless target supplies the closure operation.",
+      "hypotheses": "At length one the directed adjacency condition is reflexive adjacency at that vertex.",
+      "nonvacuity": "The one-loop graph meets the length-one successor condition directly.",
+      "quantifiers": "For every member and every position there must be a directed step to its cyclic successor.",
+      "scope_and_credit": "The adaptation preserves the cited finite rotation encoding while retaining Alon's loop convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Opposite directions may be used independently, and shared vertices are permitted.",
+      "clause": "disjoint",
+      "conclusion": "The sets have empty intersection for distinct entries in the family.",
+      "definitions": "Each arc set is the range of ordered pairs obtained by cyclic succession.",
+      "dependencies": "The set range exposes precisely the arcs from each cycle and Mathlib Disjoint compares these ranges.",
+      "hypotheses": "Only equality of entire ordered pairs identifies use of the same arc.",
+      "nonvacuity": "Two cycles through a shared vertex can still use disjoint ordered pairs.",
+      "quantifiers": "Every pair of distinct family indices is compared, regardless of their lengths.",
+      "scope_and_credit": "The Garden asks for arc-disjointness, with the named Lean source supplying the range convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0bfd202fea4e918819cc117d18e687b07fd098bf3b13a4bceca5d81e0420e459",
+  "repository": "lean4human/L4H-20261227-163324-51AF-AlonArcDisjointCyclesFromMinimumOutdegree",
+  "reviewer_operation": "site-review-XzdEQgM5vYVaCtEABvHXm2Nh5jiHSXMxe4Fgwm5RYMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six mapped clauses capture the full published corollary, including the finite loop-permitting graph, minimum outdegree, exact rational lower bound, positive simple cycles, directed cyclic closure and pairwise arc-disjointness. Both language statements and the frozen Lean target agree on these requirements and permit length-one loops.",
+  "source_digest": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d",
+  "target_id": "proposition"
+}
