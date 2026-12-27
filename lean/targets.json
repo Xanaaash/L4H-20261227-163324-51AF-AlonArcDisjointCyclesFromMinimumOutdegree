@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "391a2e8b25ff9c55d9d5fd1dcf5cd37d3aa4df133c1a83ddc135f3e232ba33d6",
-      "source": {
-        "revision": "7f96be475eed6aa16c735023578fe689c751c90e",
-        "path": "README.md",
-        "sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d",
-        "authors": [
-          "Noga Alon"
-        ],
-        "locator": "Open Problem Garden 49573, discussion, second paragraph, final sentence citing Alon",
-        "prior_credit": "Noga Alon established this bound in Disjoint Directed Cycles, improving on an earlier result for regular digraphs by Alon, McDiarmid and Molloy. The cycle and arc set definitions adapt those of @LAPRAI in Open Math Agents to allow loops."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 0$ be an integer. Every finite nonempty digraph without parallel arcs and with minimum outdegree at least $k$ contains a family of $r$ pairwise arc-disjoint directed cycles with $128r\\ge k^2$.",
@@ -35,7 +23,43 @@
           "title": "Alon 关于最小出度与弧不交有向圈数的下界",
           "value": "只要求最小出度，就能保证圈数达到关于最小出度的二次下界，无需假设图正则。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "At zero outdegree threshold the empty family suffices. No rounding convention is required because the comparison is multiplied by a positive integer.",
+        "correspondence": {
+          "conclusion": "Some family has size at least the square of the minimum outdegree threshold divided by one hundred and twenty-eight.",
+          "correspondence": "The family is indexed by a finite type of the required cardinality. Each member has its own length. Pairwise disjointness tests sets of ordered arcs and allows shared vertices.",
+          "definitions": "A positive-length sequence of distinct vertices follows directed arcs, including the last step back to the first vertex. Each ordered pair denotes one arc.",
+          "hypotheses": "As in Alon's paper, loops are permitted. Each loop contributes one to the outdegree and is a cycle of length one. Opposite arcs are distinct. A cycle has no repeated vertex before its return. Distinct cycles may share vertices.",
+          "reviewer": "site-review-XzdEQgM5vYVaCtEABvHXm2Nh5jiHSXMxe4Fgwm5RYMg",
+          "scope": "Only the outdegrees are bounded below. There is no restriction on indegrees. The reference allows loops.",
+          "source_statement": "Let $k\\ge 0$ be an integer. Every finite nonempty digraph without parallel arcs and with minimum outdegree at least $k$ contains a family of $r$ pairwise arc-disjoint directed cycles with $128r\\ge k^2$."
+        },
+        "dependencies": "Finite index types, cyclic successor, injective functions, ordered pairs and disjoint sets in Mathlib. PacksDirectedCycles is defined in this file.",
+        "domains": "Finite nonempty digraphs with at most one arc of each ordered type, including at most one loop per vertex.",
+        "evidence": {
+          "audit_sha256": "f5604b7cbc974a0a83583b6da49b5ce1abbe8de2eb30b4ad6d9bb07624831c46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0bfd202fea4e918819cc117d18e687b07fd098bf3b13a4bceca5d81e0420e459"
+        },
+        "nonvacuity": "A single vertex with one loop has minimum outdegree one and a directed cycle of length one.",
+        "preparer": "site-publication-7f96be475eed6aa16c735023578fe689c751c90e",
+        "reviewer": "site-review-XzdEQgM5vYVaCtEABvHXm2Nh5jiHSXMxe4Fgwm5RYMg",
+        "source_sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d",
+        "target_digest": "391a2e8b25ff9c55d9d5fd1dcf5cd37d3aa4df133c1a83ddc135f3e232ba33d6"
+      },
+      "source": {
+        "authors": [
+          "Noga Alon"
+        ],
+        "locator": "Open Problem Garden 49573, discussion, second paragraph, final sentence citing Alon",
+        "path": "README.md",
+        "prior_credit": "Noga Alon established this bound in Disjoint Directed Cycles, improving on an earlier result for regular digraphs by Alon, McDiarmid and Molloy. The cycle and arc set definitions adapt those of @LAPRAI in Open Math Agents to allow loops.",
+        "revision": "7f96be475eed6aa16c735023578fe689c751c90e",
+        "sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d"
+      },
+      "state": "ready",
+      "target_digest": "391a2e8b25ff9c55d9d5fd1dcf5cd37d3aa4df133c1a83ddc135f3e232ba33d6"
     }
   }
 }
