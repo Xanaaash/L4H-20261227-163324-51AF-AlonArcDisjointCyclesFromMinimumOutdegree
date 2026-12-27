@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261227-163324-51AF-AlonArcDisjointCyclesFromMinimumOutdegree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "391a2e8b25ff9c55d9d5fd1dcf5cd37d3aa4df133c1a83ddc135f3e232ba33d6",
+      "source": {
+        "revision": "7f96be475eed6aa16c735023578fe689c751c90e",
+        "path": "README.md",
+        "sha256": "d5d16c2316abfaf7f2e561e8fbd8506728ed07e78a3014da5424a5431a4f106d",
+        "authors": [
+          "Noga Alon"
+        ],
+        "locator": "Open Problem Garden 49573, discussion, second paragraph, final sentence citing Alon",
+        "prior_credit": "Noga Alon established this bound in Disjoint Directed Cycles, improving on an earlier result for regular digraphs by Alon, McDiarmid and Molloy. The cycle and arc set definitions adapt those of @LAPRAI in Open Math Agents to allow loops."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 0$ be an integer. Every finite nonempty digraph without parallel arcs and with minimum outdegree at least $k$ contains a family of $r$ pairwise arc-disjoint directed cycles with $128r\\ge k^2$.",
+          "title": "Alon’s lower bound for arc-disjoint cycles from minimum outdegree",
+          "value": "A minimum outdegree condition alone guarantees a quadratic number of cycles with no shared arcs. Regularity is unnecessary for this bound."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 0$ 为整数。若一个有限非空有向图无平行弧，且最小出度至少为 $k$，则其中存在一族 $r$ 个两两不共用弧的有向圈，满足 $128r\\ge k^2$。",
+          "title": "Alon 关于最小出度与弧不交有向圈数的下界",
+          "value": "只要求最小出度，就能保证圈数达到关于最小出度的二次下界，无需假设图正则。"
+        }
+      }
+    }
+  }
 }
